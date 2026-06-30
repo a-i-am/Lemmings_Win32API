@@ -3,7 +3,7 @@
 #include "Texture.h"
 #include "Game.h"
 
-// Game::Init() �Ǵ� SceneManager �ʱ�ȭ �� ȣ���ϵ��� �ؾ� ��
+// Game::Init() 또는 SceneManager 초기화 시 호출하도록 해야 함
 void ResourceManager::Init()
 {
     LoadTexture("map", "levels/fun1/map_Flat.bmp", -1, 1, 1);
@@ -21,7 +21,7 @@ void ResourceManager::LoadTexture(string key, string texturePath, int32 transpar
     _textures[key] = texture;
 }
 
-// ���� �Ҵ�� Texture ��ü�� ���� delete ��, map �ʱ�ȭ
+// 동적 할당된 Texture 객체를 전부 delete 후, map 초기화
 void ResourceManager::Destroy()
 {
     for (auto iter : _textures)
@@ -31,7 +31,7 @@ void ResourceManager::Destroy()
     _textures.clear();
 }
 
-// ���ҽ� �Ŵ����� ��ϵ� �ؽ�ó�� �߿��� key�� �ش��ϴ� �ؽ�ó ��ȯ
+// 리소스 매니저에 등록된 텍스처들 중에서 key에 해당하는 텍스처 반환
 Texture* ResourceManager::GetTexture(string key)
 {
     auto iter = _textures.find(key);
@@ -39,7 +39,7 @@ Texture* ResourceManager::GetTexture(string key)
     {
         return iter->second;
     }
-    // �ε��� �ȵưų�, �̸��� �߸��ưų�
+    // 로딩이 안됐거나, 이름이 잘못됐거나
     return nullptr;
 }
 

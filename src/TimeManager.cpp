@@ -4,7 +4,7 @@
 void TimeManager::Init()
 {
 	::QueryPerformanceFrequency(reinterpret_cast<LARGE_INTEGER*>(&_frequency));
-	::QueryPerformanceCounter(reinterpret_cast<LARGE_INTEGER*>(&_prevCount)); // CPU Å¬·°
+	::QueryPerformanceCounter(reinterpret_cast<LARGE_INTEGER*>(&_prevCount)); // CPU í´ëŸ­
 }
 
 void TimeManager::Update()
@@ -15,11 +15,11 @@ void TimeManager::Update()
 	_deltaTime = (currentCount - _prevCount) / static_cast<float>(_frequency);
 	_prevCount = currentCount;
 
-	// ÇÁ·¹ÀÓÀ²(FPS °è»êÀ» À§ÇØ)
+	// í”„ë ˆì„ìœ¨(FPS ê³„ì‚°ì„ ìœ„í•´)
 	_frameCount++;
 	_frameTime += _deltaTime;
 
-	// 1ÃÊ´ç ÇÁ·¹ÀÓ Ä«¿îÆ®°¡ ³ª¿Â´Ù.
+	// 1ì´ˆë‹¹ í”„ë ˆì„ ì¹´ìš´íŠ¸ê°€ ë‚˜ì˜¨ë‹¤.
 	if (_frameTime >= 1.0f)
 	{
 		_fps = _frameCount;
@@ -27,13 +27,13 @@ void TimeManager::Update()
 		_frameCount = 0;
 	}
 
-	// Å¸ÀÌ¸Ó °ü¸®
+	// íƒ€ì´ë¨¸ ê´€ë¦¬
 	for (auto iter = _timers.begin(); iter != _timers.end();)
 	{
 		Timer* timer = *iter;
 		if (false == timer->Update(_deltaTime))
 		{
-			// ¸¸·áµÈ Å¸ÀÌ¸Ó
+			// ë§Œë£Œëœ íƒ€ì´ë¨¸
 			iter = _timers.erase(iter);
 		}
 		else
@@ -65,7 +65,7 @@ bool Timer::Update(float deltaTime)
 	_sumTime += deltaTime;
 	if (_sumTime >= _interval)
 	{
-		// ¾Ë¶÷ÀÌ ¿ï·Á¾ßÇÏ´Â ½Ã°£ÀÌ µÇ¸é, Äİ¹é È£Ãâ
+		// ì•ŒëŒì´ ìš¸ë ¤ì•¼í•˜ëŠ” ì‹œê°„ì´ ë˜ë©´, ì½œë°± í˜¸ì¶œ
 		_func();
 
 		if (_loop)

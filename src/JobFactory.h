@@ -1,7 +1,7 @@
 #pragma once
 
 #include "Singleton.h"
-#include "Job.h" 
+#include "Job.h"
 
 class JobFactory
 {

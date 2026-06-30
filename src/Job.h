@@ -39,13 +39,13 @@ protected:
 
 
 	bool  isWalkingRight = true;
-	vector<Vector> debugFrontPoints;	 // º® °Ë»ç ÇÈ¼¿µé
-	vector<Vector> debugFloorPoints;     // ¹Ù´Ú °Ë»ç ÇÈ¼¿µé
+	vector<Vector> debugFrontPoints;	 // ë²½ ê²€ì‚¬ í”½ì…€ë“¤
+	vector<Vector> debugFloorPoints;     // ë°”ë‹¥ ê²€ì‚¬ í”½ì…€ë“¤
 
 	float walkSpeed = 25.0f;
 	float fallSpeed = 25.0f;
-	float footOffsetY = 23.0f;			// ¹ß À§Ä¡ (Sprite ±âÁØ)
-	int32 groundClearance = 1;			// ¹Ù´Ú À§ ¿©À¯ °ø°£ (ÇÈ¼¿)
+	float footOffsetY = 23.0f;			// ë°œ ìœ„ì¹˜ (Sprite ê¸°ì¤€)
+	int32 groundClearance = 1;			// ë°”ë‹¥ ìœ„ ì—¬ìœ  ê³µê°„ (í”½ì…€)
 
 	bool isFinished;
 };

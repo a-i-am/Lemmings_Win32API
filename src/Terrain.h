@@ -8,18 +8,18 @@ class Terrain : public Actor
     using Super = Actor;
 public:
     Terrain(Vector pos);
-    
+
     /*void Update(float deltaTime) override;*/
 
     Vector worldToLocal(float worldX, float worldY) const;
     bool isSolid(int32 x, int32 y) const;
 
-    // Collider¸¦ ÅëÇØ Lemming Ãæµ¹ Ã¼Å©¿¡ »ç¿ë °¡´É
+    // Colliderë¥¼ í†µí•´ Lemming ì¶©ëŒ ì²´í¬ì— ì‚¬ìš© ê°€ëŠ¥
     // Collider* getCollider() { return _collider.get(); }
 
 private:
-    int32 _width = 0;                  // ¸Ê °¡·Î
-    int32 _height = 0;                 // ¸Ê ¼¼·Î
+    int32 _width = 0;                  // ë§µ ê°€ë¡œ
+    int32 _height = 0;                 // ë§µ ì„¸ë¡œ
     ImageRenderer* _levelTexture = nullptr;
-    vector<COLORREF> _pixelData;// 0: Åë°ú, 1: Ãæµ¹
+    vector<COLORREF> _pixelData;// 0: í†µê³¼, 1: ì¶©ëŒ
 };

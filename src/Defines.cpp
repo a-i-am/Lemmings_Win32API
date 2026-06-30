@@ -54,7 +54,7 @@ bool LineIntersectsAABB(Vector p0, Vector p1, const RECT& rect, Vector& outNorma
 	float tMax = 1.0f;
 	Vector normal;
 
-	// xÃà °Ë»ç
+	// xì¶• ê²€ì‚¬
 	if (dir.x != 0)
 	{
 		float tx1 = (rect.left - p0.x) / dir.x;
@@ -72,21 +72,21 @@ bool LineIntersectsAABB(Vector p0, Vector p1, const RECT& rect, Vector& outNorma
 		tMax = min(tMax, tx2);
 
 		if (tMin > tMax)
-			return false; // Ãæµ¹ ¾È ÇÔ
+			return false; // ì¶©ëŒ ì•ˆ í•¨
 	}
 	else if (p0.x < rect.left || p0.x > rect.right)
 	{
-		return false; // YÃàÀ¸·Î ÆòÇàÇÏ°í ¹Û¿¡ ÀÖÀ½
+		return false; // Yì¶•ìœ¼ë¡œ í‰í–‰í•˜ê³  ë°–ì— ìˆìŒ
 	}
 
-	// yÃà °Ë»ç
+	// yì¶• ê²€ì‚¬
 	if (dir.y != 0)
 	{
 		float ty1 = (rect.top - p0.y) / dir.y;
 		float ty2 = (rect.bottom - p0.y) / dir.y;
 
-		// ½ÃÀÛ ÁöÁ¡À¸·ÎºÎÅÍ ¶³¾îÁ®ÀÖ´Â °Å¸® ºñÀ²
-		// ty1 °¡ ty2º¸´Ù ÀÛ´Ù¸é, À§¿¡¼­ ¾Æ·¡ ¹æÇâÀÌ´Ù.
+		// ì‹œì‘ ì§€ì ìœ¼ë¡œë¶€í„° ë–¨ì–´ì ¸ìˆëŠ” ê±°ë¦¬ ë¹„ìœ¨
+		// ty1 ê°€ ty2ë³´ë‹¤ ì‘ë‹¤ë©´, ìœ„ì—ì„œ ì•„ë˜ ë°©í–¥ì´ë‹¤.
 		Vector ny = (ty1 < ty2) ? Vector(0, -1) : Vector(0, 1);
 
 		if (ty1 > ty2) std::swap(ty1, ty2);
@@ -100,15 +100,15 @@ bool LineIntersectsAABB(Vector p0, Vector p1, const RECT& rect, Vector& outNorma
 		tMax = min(tMax, ty2);
 
 		if (tMin > tMax)
-			return false; // Ãæµ¹ ¾È ÇÔ
+			return false; // ì¶©ëŒ ì•ˆ í•¨
 	}
 	else if (p0.y < rect.top || p0.y > rect.bottom)
 	{
 		return false;
 	}
 
-	// ¼±ºĞÀÌ »ç°¢Çü ³»ºÎ¿¡ ÀÖ´Â °æ¿ì ¿¹¿ÜÃ³¸®
-	// ¼±ºĞÀÇ ÁøÇà¹æÇâ¿¡ µû¶ó¼­ Ãà ±âÁØÀ¸·Î Á¶±İ´õ ±â¿ï¾îÁø ¹æÇâÀ¸·Î normal À» º¸Á¤ÇØÁØ´Ù.
+	// ì„ ë¶„ì´ ì‚¬ê°í˜• ë‚´ë¶€ì— ìˆëŠ” ê²½ìš° ì˜ˆì™¸ì²˜ë¦¬
+	// ì„ ë¶„ì˜ ì§„í–‰ë°©í–¥ì— ë”°ë¼ì„œ ì¶• ê¸°ì¤€ìœ¼ë¡œ ì¡°ê¸ˆë” ê¸°ìš¸ì–´ì§„ ë°©í–¥ìœ¼ë¡œ normal ì„ ë³´ì •í•´ì¤€ë‹¤.
 	if (normal == Vector(0, 0))
 	{
 		if (fabs(dir.x) > fabs(dir.y))
@@ -124,11 +124,11 @@ bool LineIntersectsAABB(Vector p0, Vector p1, const RECT& rect, Vector& outNorma
 	//if (tMin > tMax || tMin > 1.0f || tMin < 0.0f)
 	//    return false;
 
-	// Ãæµ¹ °á°ú ÀúÀå
+	// ì¶©ëŒ ê²°ê³¼ ì €ì¥
 	outPos = p0 + dir * tMin;
 
-	// ¿¹¿ÜÃ³¸® ÇÏ³ª´õ.
-	outPos += normal * 0.01f; // ¾à°£ÀÇ ¿ÀÇÁ¼ÂÀ» ÁÖ¾î Á¤È®ÇÑ Ãæµ¹ À§Ä¡¸¦ º¸Á¤
+	// ì˜ˆì™¸ì²˜ë¦¬ í•˜ë‚˜ë”.
+	outPos += normal * 0.01f; // ì•½ê°„ì˜ ì˜¤í”„ì…‹ì„ ì£¼ì–´ ì •í™•í•œ ì¶©ëŒ ìœ„ì¹˜ë¥¼ ë³´ì •
 
 	outNormal = normal;
 

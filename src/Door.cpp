@@ -33,12 +33,12 @@ Vector Door::GetEscapePosition()
 	return _pos;
 }
 
-// WinAPI RECT + ÇÏ´Ü ÀÔ±¸ ¿µ¿ª ¹İÈ¯
+// WinAPI RECT + í•˜ë‹¨ ì…êµ¬ ì˜ì—­ ë°˜í™˜
 RECT Door::GetEscapeBounds()
 {
-	float width = 5.0f;       // ¹® ½ºÇÁ¶óÀÌÆ® Æø
-	float height = 32 * 3.0f;      // ¹® ½ºÇÁ¶óÀÌÆ® ³ôÀÌ
-	float entranceHeight = 10.0f;  // ÀÔ±¸ ¿µ¿ª ³ôÀÌ
+	float width = 5.0f;       // ë¬¸ ìŠ¤í”„ë¼ì´íŠ¸ í­
+	float height = 32 * 3.0f;      // ë¬¸ ìŠ¤í”„ë¼ì´íŠ¸ ë†’ì´
+	float entranceHeight = 10.0f;  // ì…êµ¬ ì˜ì—­ ë†’ì´
 
 	RECT rect;
 	float offsetX = 5.5f;

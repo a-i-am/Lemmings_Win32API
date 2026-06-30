@@ -1,4 +1,4 @@
-﻿// Lemmings_Win32API.cpp : 애플리케이션에 대한 진입점을 정의합니다.
+// Lemmings_Win32API.cpp : 애플리케이션에 대한 진입점을 정의합니다.
 //
 #include "pch.h"
 #include "framework.h"
@@ -50,7 +50,7 @@ int32 APIENTRY wWinMain(_In_ HINSTANCE hInstance,
 
     Game& game = Game::getInstance();
     TimeManager* timeManager = TimeManager::GetInstance();
-    
+
 
     game.Init(hWnd);
 
@@ -60,7 +60,7 @@ int32 APIENTRY wWinMain(_In_ HINSTANCE hInstance,
     ::QueryPerformanceFrequency(&frequency);
     ::QueryPerformanceCounter(&prev);
 
-                
+
     // 기본 메시지 루프입니다:
     while (msg.message != WM_QUIT)
     {
@@ -75,7 +75,7 @@ int32 APIENTRY wWinMain(_In_ HINSTANCE hInstance,
               timeManager->Update();
 
               float deltaTime = timeManager->getDeltaTime();
-              
+
               game.Update(deltaTime);
               game.Render();
 
@@ -181,10 +181,10 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
             HDC hdc = BeginPaint(hWnd, &ps);
 
             // TODO: 여기에 hdc를 사용하는 그리기 코드를 추가합니다...
-            
 
 
-            
+
+
             EndPaint(hWnd, &ps);
         }
         break;

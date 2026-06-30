@@ -9,7 +9,7 @@ void SceneMouseManager::mouseMoved(int32 mouseX, int32 mouseY, bool bLeftButton,
 
 	ScreenClickedArea screenClickedArea = getClickedScreenArea(mouseX, mouseY);
 	screenMovedArea = getMovedScreenArea(mouseX, mouseY);
-	if (screenMovedArea == SCROLL_AREA_LEFT) // ·¹º§ ¾À¿¡¼­ÀÇ ÇöÀç ¸¶¿ì½º ½ºÅ©·Ñ¸µ »óÅÂ
+	if (screenMovedArea == SCROLL_AREA_LEFT) // ë ˆë²¨ ì”¬ì—ì„œì˜ í˜„ì¬ ë§ˆìš°ìŠ¤ ìŠ¤í¬ë¡¤ë§ ìƒíƒœ
 	{
 		int32 a = 2;
 	}
@@ -23,7 +23,7 @@ void SceneMouseManager::mouseMoved(int32 mouseX, int32 mouseY, bool bLeftButton,
 		break;
 
 	case RIGHT_MOUSE_PRESSED:
-		
+
 		if (!bRightButton) {
 			mouseState = MouseStates::NONE;
 		}
@@ -41,11 +41,11 @@ void SceneMouseManager::mouseMoved(int32 mouseX, int32 mouseY, bool bLeftButton,
 				leftClickOnMap(mouseX, mouseY);
 			}
 			else if (screenClickedArea == ScreenClickedArea::INFO) {
-				// ±â´É ¹ÌÁ¤
+				// ê¸°ëŠ¥ ë¯¸ì •
 			}
 		}
 
-		// ¿ìÅ¬¸¯ ½Ã ±â´É ¹ÌÁ¤
+		// ìš°í´ë¦­ ì‹œ ê¸°ëŠ¥ ë¯¸ì •
 		else if (bRightButton) {
 			mouseState = RIGHT_MOUSE_PRESSED;
 
@@ -120,7 +120,7 @@ SceneMouseManager::ScreenMovedArea SceneMouseManager::getMovedScreenArea(int32 m
 {
 	if (0 <= mouseX && mouseX < SCROLL_WIDTH && mouseY < LEVEL_HEIGHT) {
 		return ScreenMovedArea::SCROLL_AREA_LEFT;
-		
+
 	}
 	else if (LEVEL_WIDTH - SCROLL_WIDTH <= mouseX && mouseX < LEVEL_WIDTH && mouseY < LEVEL_HEIGHT) {
 		return ScreenMovedArea::SCROLL_AREA_RIGHT;
@@ -138,7 +138,7 @@ void SceneMouseManager::leftClickOnUI(int32 posX, int32 posY)
 	//int32 clickedButtonIndex = UI::getInstance().getButtonIndexInPos(posX, posY);
 	//UIAdapter::getInstance().changeSelectedButton(clickedButtonIndex);
 }
-void SceneMouseManager::leftClickOnMap(int32 posX, int32 posY) 
+void SceneMouseManager::leftClickOnMap(int32 posX, int32 posY)
 {
 
 	//if (JobAssigner::getInstance().hasJobToAssign()) {
@@ -146,9 +146,9 @@ void SceneMouseManager::leftClickOnMap(int32 posX, int32 posY)
 		//int32 selectedLemmingIndex = LevelManager::getInstance().getLemmingIndexInPos(posX, posY);
 		//JobAssigner::getInstance().assigJobLemming(selectedLemmingIndex);
 	//}
-	
+
 }
-void SceneMouseManager::updateCursorPosition() 
+void SceneMouseManager::updateCursorPosition()
 {
 	//glm::vec2 cursorPosition = glm::vec2(posX, posY) - glm::vec2(6, 6);
 

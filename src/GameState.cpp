@@ -6,7 +6,7 @@
 
 void GameState::keyPressed(int32 key)
 {
-	// InputState¿¡¼­ ¼±¾ğÇÑ Å°º¸µå¸Å´ÏÀú ÂüÁ¶·Î Å° ÀÔ·ÂÀ» ¹Ş´Â´Ù
+	// InputStateì—ì„œ ì„ ì–¸í•œ í‚¤ë³´ë“œë§¤ë‹ˆì € ì°¸ì¡°ë¡œ í‚¤ ì…ë ¥ì„ ë°›ëŠ”ë‹¤
 	keyboardManager->keyPressed(key);
 	keys[key] = true;
 }
@@ -27,12 +27,12 @@ void GameState::specialKeyReleased(int32 key)
 void GameState::mouseMove(int32 x, int32 y, HWND hWnd)
 {
 	RECT clientRect;
-	GetClientRect(hWnd, &clientRect); // hWnd´Â ÇöÀç À©µµ¿ì ÇÚµé
+	GetClientRect(hWnd, &clientRect); // hWndëŠ” í˜„ì¬ ìœˆë„ìš° í•¸ë“¤
 
 	int32 windowWidth = clientRect.right - clientRect.left;
 	int32 windowHeight = clientRect.bottom - clientRect.top;
 
-	// ¸¶¿ì½º´Â Ä«¸Ş¶ó ¹üÀ§ ³»¿¡¼­¸¸ ¿òÁ÷ÀÌ¸é µÈ´Ù.
+	// ë§ˆìš°ìŠ¤ëŠ” ì¹´ë©”ë¼ ë²”ìœ„ ë‚´ì—ì„œë§Œ ì›€ì§ì´ë©´ ëœë‹¤.
 	float aspectRatioX = (float(CAMERA_WIDTH) / windowWidth);
 	float aspectRatioy = (float(CAMERA_HEIGHT) / windowHeight);
 

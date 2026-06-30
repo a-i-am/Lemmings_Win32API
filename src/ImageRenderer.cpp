@@ -25,6 +25,6 @@ void ImageRenderer::RenderComponent(HDC hdc, Vector pos)
 	if (_texture == nullptr)
 		return;
 
-	// ÀÌ¹ÌÁö ·»´õ·¯ = ¸Ê = FlipX false
+	// ì´ë¯¸ì§€ ë Œë”ëŸ¬ = ë§µ = FlipX false
 	_texture->Render(hdc, pos, Vector(0, 0), Vector(_texture->GetTextureWidth(), _texture->GetTextureHeight()), false);
 }

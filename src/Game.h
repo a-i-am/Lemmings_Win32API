@@ -22,7 +22,7 @@ public:
 		return G;
 	}
 
-	// ÃÊ±âÈ­, »èÁ¦, ¾÷µ¥ÀÌÆ®, ·»´õ¸µ
+	// ì´ˆê¸°í™”, ì‚­ì œ, ì—…ë°ì´íŠ¸, ë Œë”ë§
 	void Init(HWND hwnd);
 	void destroy();
 
@@ -39,7 +39,7 @@ public:
 	void setGameState(GameState* state);
 
 	static class GameScene* getGameScene();
-	
+
 
 private:
 	//SoundManager soundManager;
@@ -49,22 +49,22 @@ private:
 	//Sprite *hardModeIndicator;
 
 
-	HWND	_hwnd;	// À©µµ¿ì ÇÚµé
-	HDC		_hdc;	// ±âº» µµÈ­Áö Á¤º¸ (ÇÁ·ĞÆ® ¹öÆÛ)
+	HWND	_hwnd;	// ìœˆë„ìš° í•¸ë“¤
+	HDC		_hdc;	// ê¸°ë³¸ ë„í™”ì§€ ì •ë³´ (í”„ë¡ íŠ¸ ë²„í¼)
 
 	// Double Buffering
-	RECT	_rect;              // ¹öÆÛÀÇ ¿µ¿ª
-	HDC		_hdcBack = {};	// ¿©ºĞÀÇ µµÈ­Áö ÁØºñ
-	HBITMAP _bmpBack = {};	// Bitmap ¿¡´Ù°¡ ½á¾ßÇÑ´Ù.
+	RECT	_rect;              // ë²„í¼ì˜ ì˜ì—­
+	HDC		_hdcBack = {};	// ì—¬ë¶„ì˜ ë„í™”ì§€ ì¤€ë¹„
+	HBITMAP _bmpBack = {};	// Bitmap ì—ë‹¤ê°€ ì¨ì•¼í•œë‹¤.
 
 	// GDI+
 	ULONG_PTR _gdiplusToken;
 	GdiplusStartupInput  _gdiplusStartupInput;
 
-	class GameScene* _currScene = nullptr;	// ÇöÀç È°¼ºÈ­µÈ ¾À¸¸ ¾÷µ¥ÀÌÆ®/±×·ÁÁØ´Ù.
-	class GameScene* _nextScene = nullptr;	// ÇöÀç ¾ÀÀÌ ¸ğµÎ ³¡³ª°í ´ÙÀ½ Æ½¿¡ º¯°æ
+	class GameScene* _currScene = nullptr;	// í˜„ì¬ í™œì„±í™”ëœ ì”¬ë§Œ ì—…ë°ì´íŠ¸/ê·¸ë ¤ì¤€ë‹¤.
+	class GameScene* _nextScene = nullptr;	// í˜„ì¬ ì”¬ì´ ëª¨ë‘ ëë‚˜ê³  ë‹¤ìŒ í‹±ì— ë³€ê²½
 
-	
+
 
 };
 

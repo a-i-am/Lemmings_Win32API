@@ -24,8 +24,8 @@ bool Job::IsCollisionFront(Vector nextPos)
     debugFrontPoints.clear();
 
     Vector offsets[2] = {
-        Vector(7, 5),   // ¸Ó¸® (µğ¹ö±×¿ë)
-        Vector(7, 23),  // ¸öÅë (¹ß À§Ä¡ Æ÷ÇÔ)
+        Vector(7, 5),   // ë¨¸ë¦¬ (ë””ë²„ê·¸ìš©)
+        Vector(7, 23),  // ëª¸í†µ (ë°œ ìœ„ì¹˜ í¬í•¨)
     };
 
     for (auto& off : offsets)
@@ -33,10 +33,10 @@ bool Job::IsCollisionFront(Vector nextPos)
         Vector checkPos = nextPos + (isWalkingRight ? off : Vector(-off.x, off.y));
         debugFrontPoints.push_back(checkPos);
 
-        if (off.y != 23) // ¸Ó¸® Á¦¿Ü
+        if (off.y != 23) // ë¨¸ë¦¬ ì œì™¸
             continue;
 
-        // ¸öÅë/¹ß ±ÙÃ³¸¸ ¹Ù´Ú Ãæµ¹ ¿ëµµ·Î ÆÇ´Ü
+        // ëª¸í†µ/ë°œ ê·¼ì²˜ë§Œ ë°”ë‹¥ ì¶©ëŒ ìš©ë„ë¡œ íŒë‹¨
         if (gameScene->GetTerrain()->isSolid((int32)checkPos.x, (int32)checkPos.y) != 0)
             return true;
     }
@@ -63,9 +63,9 @@ int32 Job::CollideFloor(Vector nextPos, int32 maxFall)
 
         if (gameScene->GetTerrain()->isSolid((int32)c1.x, (int32)c1.y) != 0 ||
             gameScene->GetTerrain()->isSolid((int32)c2.x, (int32)c2.y) != 0) {
-            return dy; // ¶¥ Ã£À½
+            return dy; // ë•… ì°¾ìŒ
         }
     }
 
-    return maxFall; // ¹Ù´Ú ¾øÀ½
+    return maxFall; // ë°”ë‹¥ ì—†ìŒ
 }

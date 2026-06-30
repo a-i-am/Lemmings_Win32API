@@ -3,9 +3,9 @@
 
 struct AnimData
 {
-    int32 startIndex;      // ÇÁ·¹ÀÓ ½ÃÀÛ ÀÎµ¦½º
-    int32 totalCount;      // ÇÁ·¹ÀÓ ¼ö
-    bool isFlipX;          // ÁÂ¿ì ¹İÀü ¿©ºÎ
-    bool isLoop;           // ¹İº¹ ¿©ºÎ
-    bool isEnd;          // ÇöÀç ¾Ö´Ï¸ŞÀÌ¼Ç Á¾·á ¿©ºÎ
+    int32 startIndex;      // í”„ë ˆì„ ì‹œì‘ ì¸ë±ìŠ¤
+    int32 totalCount;      // í”„ë ˆì„ ìˆ˜
+    bool isFlipX;          // ì¢Œìš° ë°˜ì „ ì—¬ë¶€
+    bool isLoop;           // ë°˜ë³µ ì—¬ë¶€
+    bool isEnd;          // í˜„ì¬ ì• ë‹ˆë©”ì´ì…˜ ì¢…ë£Œ ì—¬ë¶€
 };

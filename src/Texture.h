@@ -31,38 +31,38 @@ public:
 
 	void GenerateCollisionData(int32 targetWidth, int32 targetHeight);
 private:
-	// GDI °ü·Ã
+	// GDI ê´€ë ¨
 	HBITMAP		_hBitmap = nullptr;
 	HDC			_hdc = nullptr;
 	BITMAPINFO	_bitmapInfo = {};
 	BYTE* _rawData = nullptr;
 	vector<COLORREF> _pixelData;
-	
-	// ÅØ½ºÃ³ °ü·Ã Á¤º¸
+
+	// í…ìŠ¤ì²˜ ê´€ë ¨ ì •ë³´
 	int32 _width;
 	int32 _height;
 	int32		_transparent = -1;
 
 	int32		_originTexSizeX = 0;
 	int32		_originTexSizeY = 0;
-	
 
 
-	// ¿¬¼Ó ÅØ½ºÃ³ : frameCount°¡ 2 ÀÌ»ó
-	// ºñ¿¬¼Ó ÅØ½ºÃ³ : frameCount°¡ 1
+
+	// ì—°ì† í…ìŠ¤ì²˜ : frameCountê°€ 2 ì´ìƒ
+	// ë¹„ì—°ì† í…ìŠ¤ì²˜ : frameCountê°€ 1
 	int32		_frameCountX = 1;
 	int32		_frameCountY = 1;
 
 	int32		_frameWidth = 0;
 	int32		_frameHeight = 0;
 
-	bool		_centerAlign = true; // ±âº»Àº °¡¿îµ¥ À§Ä¡¸¦ ±âÁØÀ¸·Î ÅØ½ºÃ³ ±×¸®±â
-	bool		_isCollisionGenerated = false; // collision »ı¼º ¿©ºÎ
+	bool		_centerAlign = true; // ê¸°ë³¸ì€ ê°€ìš´ë° ìœ„ì¹˜ë¥¼ ê¸°ì¤€ìœ¼ë¡œ í…ìŠ¤ì²˜ ê·¸ë¦¬ê¸°
+	bool		_isCollisionGenerated = false; // collision ìƒì„± ì—¬ë¶€
 
-	   // flip Ä³½Ì
+	   // flip ìºì‹±
 	HDC     _flipHDC = nullptr;
 	HBITMAP _flipBitmap = nullptr;
 	bool    _flipCached = false;
 
-	
+
 };

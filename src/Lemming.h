@@ -17,7 +17,7 @@ public:
 
 	void Update(float deltaTime) override;
 	void Render(HDC hdc) override;
-	
+
 	void SetWalkingRight(bool value);
 	bool GetIsWalkingRight() { return  _isWalkingRight; }
 	bool GetIsDead()  { return !_isAlive; }
@@ -41,6 +41,6 @@ private:
 
 	float _walkSpeed = 0.f;
 	float _fallSpeed = 0.f;
-	float _footOffsetY = 0.f; // ¹ß À§Ä¡ (Sprite ±âÁØ)
-	int32 _groundClearance = 0;   // ¹Ù´Ú À§ ¿©À¯ °ø°£ (ÇÈ¼¿)
+	float _footOffsetY = 0.f; // ë°œ ìœ„ì¹˜ (Sprite ê¸°ì¤€)
+	int32 _groundClearance = 0;   // ë°”ë‹¥ ìœ„ ì—¬ìœ  ê³µê°„ (í”½ì…€)
 };

@@ -13,7 +13,7 @@ class SpriteRenderer;
 class GameScene : public GameState
 {
 private:
-	std::vector<Actor*> _actors;  // ¸ğµç ¾×ÅÍ¸¦ ÀúÀå
+	std::vector<Actor*> _actors;  // ëª¨ë“  ì•¡í„°ë¥¼ ì €ì¥
 	bool paused = false;
 	bool speedUp = false;
 

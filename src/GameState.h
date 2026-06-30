@@ -9,7 +9,7 @@ class GameState
 public:
 	virtual ~GameState() {}
 
-	// Input Äİ¹é ¸Ş¼­µå
+	// Input ì½œë°± ë©”ì„œë“œ
 	void keyPressed(int32 key);
 	void keyReleased(int32 key);
 	void specialKeyPressed(int32 key);
@@ -28,7 +28,7 @@ protected:
 
 private:
 
-	bool keys[256], specialKeys[256]; // Å° »óÅÂ¸¦ ÀúÀå
+	bool keys[256], specialKeys[256]; // í‚¤ ìƒíƒœë¥¼ ì €ì¥
 
 	int32 mouseX, mouseY;
 	bool bLeftMouse, bRightMouse;

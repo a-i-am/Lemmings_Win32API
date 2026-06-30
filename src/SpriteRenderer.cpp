@@ -3,7 +3,7 @@
 #include "ResourceManager.h"
 #include "Texture.h"
 
-// TODO : ¿ªÀç»ý ½ºÇÁ¶óÀÌÆ®¸¸ ¸ØÃç¼­ Ãâ·ÂµÇ´Â ¿øÀÎ Ã£±â
+// TODO : ì—­ìž¬ìƒ ìŠ¤í”„ë¼ì´íŠ¸ë§Œ ë©ˆì¶°ì„œ ì¶œë ¥ë˜ëŠ” ì›ì¸ ì°¾ê¸°
 
 SpriteRenderer::SpriteRenderer(string textureKey, float dur)
 {
@@ -11,8 +11,8 @@ SpriteRenderer::SpriteRenderer(string textureKey, float dur)
 	_spriteSheet = ResourceManager::GetInstance()->GetTexture(textureKey);
 	_duration = dur;
 
-	// ÇÑ ÇÁ·¹ÀÓÀÇ »çÀÌÁî¸¦ ¹Ì¸® °è»ê
-	// TextureInfo¿¡ Ãß°¡ÇÏ´Â °É °í·Á : °ø¿ë ÀÚ»ê. °´Ã¼¸¶´Ù ´Ù¸£°Ô Àû¿ëÇÒ ÀÏÀÌ ¾ø°Ô
+	// í•œ í”„ë ˆìž„ì˜ ì‚¬ì´ì¦ˆë¥¼ ë¯¸ë¦¬ ê³„ì‚°
+	// TextureInfoì— ì¶”ê°€í•˜ëŠ” ê±¸ ê³ ë ¤ : ê³µìš© ìžì‚°. ê°ì²´ë§ˆë‹¤ ë‹¤ë¥´ê²Œ ì ìš©í•  ì¼ì´ ì—†ê²Œ
 	if (_spriteSheet)
 	{
 		_frameSizeX = _spriteSheet->GetFrameCountX() != 0 ?
@@ -30,7 +30,7 @@ void SpriteRenderer::SetAllDoorsAnimationData(int32 startIndex, int32 totalCount
 {
 	_startFrameIndex = startIndex;
 	_totalFrameCount = totalCount;
-	_framePerRow = _spriteSheet->GetFrameCountX(); // ÀÚµ¿ °è»ê
+	_framePerRow = _spriteSheet->GetFrameCountX(); // ìžë™ ê³„ì‚°
 	_framePerCol = _spriteSheet->GetFrameCountY();
 	_currentFrameIndex = 0;
 	_isLoop = isLoop;
@@ -46,7 +46,7 @@ void SpriteRenderer::SetLemmingAnimationData(int32 animId, int32 startIndex, int
 	if (animId >= int32(_animations.size()))
 		_animations.resize(animId + 1);
 
-	// AnimData ÃÊ±âÈ­
+	// AnimData ì´ˆê¸°í™”
 	_animations[animId].startIndex = startIndex;
 	_animations[animId].totalCount = totalCount;
 	_animations[animId].isFlipX = isFlipX;
@@ -60,13 +60,13 @@ void SpriteRenderer::PlayLemmingAnimation(int32 animId)
 {
 	if (animId >= int32(_animations.size())) return;
 
-	// ¸¸¾à ÀÌ¹Ì °°Àº ¾Ö´Ï¸ÞÀÌ¼ÇÀÌ Àç»ý ÁßÀÌ¶ó¸é, ¾Æ¹«°Íµµ ÇÏÁö ¾ÊÀ½.
-		// (¶Ç´Â ÇÊ¿ä¿¡ µû¶ó °°Àº ¾Ö´Ï¸ÞÀÌ¼ÇÀ» ´Ù½Ã Àç»ýÇÏµµ·Ï Çã¿ëÇÒ ¼ö ÀÖ½À´Ï´Ù)
+	// ë§Œì•½ ì´ë¯¸ ê°™ì€ ì• ë‹ˆë©”ì´ì…˜ì´ ìž¬ìƒ ì¤‘ì´ë¼ë©´, ì•„ë¬´ê²ƒë„ í•˜ì§€ ì•ŠìŒ.
+		// (ë˜ëŠ” í•„ìš”ì— ë”°ë¼ ê°™ì€ ì• ë‹ˆë©”ì´ì…˜ì„ ë‹¤ì‹œ ìž¬ìƒí•˜ë„ë¡ í—ˆìš©í•  ìˆ˜ ìžˆìŠµë‹ˆë‹¤)
 	if (_currentAnimation == animId) return;
 
 	_currentAnimation = animId;
 
-	// »õ·Î¿î ¾Ö´Ï¸ÞÀÌ¼ÇÀÌ Àç»ýµÉ ¶§ ÇÁ·¹ÀÓ ÀÎµ¦½º¿Í ½Ã°£À» ÃÊ±âÈ­ÇÕ´Ï´Ù.
+	// ìƒˆë¡œìš´ ì• ë‹ˆë©”ì´ì…˜ì´ ìž¬ìƒë  ë•Œ í”„ë ˆìž„ ì¸ë±ìŠ¤ì™€ ì‹œê°„ì„ ì´ˆê¸°í™”í•©ë‹ˆë‹¤.
 	_currentFrameIndex = 0;
 	_sumTime = 0.f;
 	_isEnd = false;
@@ -91,7 +91,7 @@ void SpriteRenderer::UpdateComponent(float deltaTime)
 	bool lemmingFlipX = false;
 
 	if (_currentAnimation >= 0 && _currentAnimation < (int32)_animations.size())
-	{	// ·¹¹Ö ¾Ö´Ï¸ÞÀÌ¼Ç Àü¿ë(»óÅÂ¿¡ µû¶ó ÀüÈ¯ÀÌ ÇÊ¿äÇØ¼­ AnimData·Î µû·Î °ü¸®)
+	{	// ë ˆë° ì• ë‹ˆë©”ì´ì…˜ ì „ìš©(ìƒíƒœì— ë”°ë¼ ì „í™˜ì´ í•„ìš”í•´ì„œ AnimDataë¡œ ë”°ë¡œ ê´€ë¦¬)
 		myTotalAnimIndexCount = _animations[_currentAnimation].totalCount;
 		lemmingFlipX = _animations[_currentAnimation].isFlipX;
 
@@ -100,7 +100,7 @@ void SpriteRenderer::UpdateComponent(float deltaTime)
 	}
 	else
 	{
-		// ·¹¹Ö ¿Ü ´Ù¸¥ ¾×ÅÍµé ¾Ö´Ï¸ÞÀÌ¼Ç Àü¿ë
+		// ë ˆë° ì™¸ ë‹¤ë¥¸ ì•¡í„°ë“¤ ì• ë‹ˆë©”ì´ì…˜ ì „ìš©
 		myTotalAnimIndexCount = _totalFrameCount;
 		float delta = _duration / _totalFrameCount;
 		myDelta = delta;
@@ -153,7 +153,7 @@ void SpriteRenderer::RenderComponent(HDC hdc, Vector pos)
 		return;
 
 	Super::RenderComponent(hdc, pos);
-	
+
 	int32 lemmingFrameIndex = 0;
 	int32 frameIndex = 0;
 
@@ -174,12 +174,12 @@ void SpriteRenderer::RenderComponent(HDC hdc, Vector pos)
 		frameY = frameIndex / _spriteSheet->GetFrameCountX();
 	}
 
-	// ¿øº»ÅØ½ºÃ³ÀÇ ½ÃÀÛ À§Ä¡¸¦ °è»êÇÑ´Ù.
-	// ÅØ½ºÃ³ÀÇ Æ¯Á¤ frame À¸·Î ±×·Á¾ß ÇØ¼­
+	// ì›ë³¸í…ìŠ¤ì²˜ì˜ ì‹œìž‘ ìœ„ì¹˜ë¥¼ ê³„ì‚°í•œë‹¤.
+	// í…ìŠ¤ì²˜ì˜ íŠ¹ì • frame ìœ¼ë¡œ ê·¸ë ¤ì•¼ í•´ì„œ
 	int32 srcX = frameX * _spriteSheet->GetFrameWidth();
 	int32 srcY = frameY * _spriteSheet->GetFrameHeight();
 
 
 	_spriteSheet->Render(hdc, pos, Vector(srcX, srcY), Vector(_frameSizeX, _frameSizeY), _isFlipX);
-	
+
 }

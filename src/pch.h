@@ -16,7 +16,7 @@
 
 // C++ 20
 #include <format>		// std::format("x:{0}, y:{1}"
-#include <numbers>  
+#include <numbers>
 #include <filesystem>
 #include <fstream>
 namespace fs = std::filesystem;
@@ -38,7 +38,7 @@ using uint64 = unsigned long long;
 #pragma comment(lib, "gdiplus.lib")
 using namespace Gdiplus;
 
-// »ç¿îµå
+// ì‚¬ìš´ë“œ
 #include <MMSystem.h>
 #include <dsound.h>
 #pragma comment (lib, "winmm.lib")
@@ -53,10 +53,10 @@ using namespace std;
 		ptr = nullptr;			\
 	}
 
-// ¸Ş¸ğ¸® ¸¯. json ¶óÀÌºê·¯¸® µÚÂÊ¿¡¼­ ÇØ¾ßÁö new Å°¿öµå¶û Ãæµ¹ÇÏÁö ¾Ê´Â´Ù.
+// ë©”ëª¨ë¦¬ ë¦­. json ë¼ì´ë¸ŒëŸ¬ë¦¬ ë’¤ìª½ì—ì„œ í•´ì•¼ì§€ new í‚¤ì›Œë“œë‘ ì¶©ëŒí•˜ì§€ ì•ŠëŠ”ë‹¤.
 #define _CRTDBG_MAP_ALLOC
 #include <crtdbg.h>
 #include <cstdlib>
 
-// °ø¿ë ¼±¾ğµé 
+// ê³µìš© ì„ ì–¸ë“¤
 #include "Defines.h"

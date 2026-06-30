@@ -5,7 +5,7 @@
 
 class Texture;
 
-// Åë ÅØ½ºÃ³ ±×¸®±â°¡ ¾Æ´Ï¶ó, ÇÏ³ªÀÇ ÇÁ·¹ÀÓ´ÜÀ§·Î ±×¸®´Â °´Ã¼
+// í†µ í…ìŠ¤ì²˜ ê·¸ë¦¬ê¸°ê°€ ì•„ë‹ˆë¼, í•˜ë‚˜ì˜ í”„ë ˆì„ë‹¨ìœ„ë¡œ ê·¸ë¦¬ëŠ” ê°ì²´
 class SpriteRenderer : public Component
 {
 	using Super = Component;
@@ -33,17 +33,17 @@ public:
 
 private:
 	vector<AnimData> _animations;
-	Texture* _spriteSheet = nullptr; // ¸®¼Ò½º ¸Å´ÏÀú¸¦ ÅëÇØ °¡Á®¿Â Á¤º¸ : °ø¿ë ÀÚ»ê
+	Texture* _spriteSheet = nullptr; // ë¦¬ì†ŒìŠ¤ ë§¤ë‹ˆì €ë¥¼ í†µí•´ ê°€ì ¸ì˜¨ ì •ë³´ : ê³µìš© ìì‚°
 
-	// °³º° ÅØ½ºÃ³°¡ ÇöÀç ¾î¶² ÇÁ·¹ÀÓÀ» ±×¸®°í ÀÖ´ÂÁö
+	// ê°œë³„ í…ìŠ¤ì²˜ê°€ í˜„ì¬ ì–´ë–¤ í”„ë ˆì„ì„ ê·¸ë¦¬ê³  ìˆëŠ”ì§€
 
 	int32 _startFrameX = 0;
 	int32 _startFrameY = 0;
 
-	// °íÁ¤µÈ ÇÁ·¹ÀÓ ¼ö
+	// ê³ ì •ëœ í”„ë ˆì„ ìˆ˜
 	int32 _frameCountX = 0;
 	int32 _frameCountY = 0;
-	// ÇöÀç À§Ä¡¸¦ ÃßÀûÇÏ´Â º¯¼ö
+	// í˜„ì¬ ìœ„ì¹˜ë¥¼ ì¶”ì í•˜ëŠ” ë³€ìˆ˜
 	int32 _currFrameX = 0;
 	int32 _currFrameY = 0;
 
@@ -52,7 +52,7 @@ private:
 	int32 _spriteHeight = 16;
 	float _scale = 3.f;
 
-	// ÇÁ·¹ÀÓ ¼ö ±â¹İ ¾Ö´Ï¸ŞÀÌ¼Ç Àç»ı
+	// í”„ë ˆì„ ìˆ˜ ê¸°ë°˜ ì• ë‹ˆë©”ì´ì…˜ ì¬ìƒ
 	int32 _startFrameIndex = 0;
 	int32 _totalFrameCount = 0;
 	int32 _framePerRow = 0;
@@ -61,7 +61,7 @@ private:
 	int32 _currentAnimation = 0;
 	int32 _currentFrameIndex = 0;
 
-	// ÇÑ ÇÁ·¹ÀÓ´ç »çÀÌÁî
+	// í•œ í”„ë ˆì„ë‹¹ ì‚¬ì´ì¦ˆ
 	int32 _frameSizeX = 0;
 	int32 _frameSizeY = 0;
 
@@ -69,9 +69,9 @@ private:
 	bool _isFlipX = false;
 	bool _isLoop = false;
 
-	
+
 
 	float _sumTime = 0.0f;
-	float _duration = 0.1f; // ÇÑ ÇÁ·¹ÀÓ ´ç 0.1ÃÊ(10fps)
+	float _duration = 0.1f; // í•œ í”„ë ˆì„ ë‹¹ 0.1ì´ˆ(10fps)
 
 };
