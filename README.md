@@ -8,6 +8,8 @@
 
 Win32 API와 C++ 게임 구조를 학습하기 위해 기존 MIT 프로젝트를 Visual Studio 환경에서 분석하고 수정한 프로젝트입니다.
 
+최종 업데이트: 2026-06-30
+
 ### 출처와 라이선스
 
 이 저장소는 [carlotacb/Lemmings](https://github.com/carlotacb/Lemmings)를 기반으로 합니다.
@@ -52,9 +54,20 @@ Win32 API와 C++ 게임 구조를 학습하기 위해 기존 MIT 프로젝트를
 
 기존 코드를 단순 복사하는 것과 동작 흐름을 이해한 뒤 다른 실행 환경에서 다시 연결하는 것은 다르며, 출처와 본인 변경 범위를 명확히 기록해야 한다는 점을 배웠습니다.
 
+### 브랜치 및 커밋 정리
+
+- 리팩터링 커밋이 없어서 별도 구분을 두지 않았습니다.
+- 원작 구조와 본인 수정 범위를 README에서 분리해서 적었습니다.
+
+### 업데이트 계획
+
+- 추가 수정이 생기면 원작 출처와 수정 범위를 같은 형식으로 덧붙입니다.
+
 ## English
 
 This is a Win32 API and C++ study project based on the MIT-licensed [carlotacb/Lemmings](https://github.com/carlotacb/Lemmings) project by Carlota Catot Bragós and Mario Fernández Villalba.
+
+Last updated: 2026-06-30
 
 ### Scope
 
@@ -84,3 +97,12 @@ The upstream implementation is MIT-licensed and credits Lemmini and Lemmix for s
 This study clarified that adapting existing code to another runtime is different from designing its architecture, so the upstream design and the modified scope are documented separately.
 
 Factory, Actor/Component, mask, and resource structures originated in the upstream project and are credited accordingly.
+
+### Branch and Commit Notes
+
+- There are no separate refactoring commits in this study repo.
+- The upstream scope and my own modifications are documented separately in the README.
+
+### Update Plan
+
+- Add any future fixes with the same source and scope notes.
