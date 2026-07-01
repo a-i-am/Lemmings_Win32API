@@ -2,7 +2,7 @@
 #include "pch.h"
 // Component.h
 
-class Actor; // Àü¹æ ¼±¾ð
+class Actor; // ì „ë°© ì„ ì–¸
 
 class Component
 {

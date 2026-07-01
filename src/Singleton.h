@@ -1,20 +1,20 @@
 #pragma once
 
-// ½Ì±ÛÅæÀ» ¸¸µé°í ½Í´Ù¸é »ó¼Ó¹Ş¾Æ¼­ »ç¿ë
+// ì‹±ê¸€í†¤ì„ ë§Œë“¤ê³  ì‹¶ë‹¤ë©´ ìƒì†ë°›ì•„ì„œ ì‚¬ìš©
 template<typename T>
 class Singleton
 {
 public:
 	static T* GetInstance()
 	{
-		// 1) Èü ÇÒ´ç
+		// 1) í™ í• ë‹¹
 		//if (_instance == nullptr)
 		//{
 		//	_instance = new T();
 		//}
 		//return _instance;
 
-		// 2) static º¯¼ö : ¾ÈÁ¤¼º
+		// 2) static ë³€ìˆ˜ : ì•ˆì •ì„±
 		return &_instance;
 	}
 	static void DestroyInstance()
@@ -27,25 +27,25 @@ public:
 	}
 
 protected:
-	// »ı¼ºÀÚ¿Í ¼Ò¸êÀÚ¸¦ protected·Î ¼³Á¤ÇÏ¿© ¿ÜºÎ¿¡¼­ Á÷Á¢ »ı¼º/»èÁ¦¸¦ ¹æÁö
+	// ìƒì„±ìì™€ ì†Œë©¸ìë¥¼ protectedë¡œ ì„¤ì •í•˜ì—¬ ì™¸ë¶€ì—ì„œ ì§ì ‘ ìƒì„±/ì‚­ì œë¥¼ ë°©ì§€
 	Singleton() = default;
 	virtual ~Singleton() = default;
 
-	// º¹»ç ¹× ÀÌµ¿ ±İÁö
+	// ë³µì‚¬ ë° ì´ë™ ê¸ˆì§€
 	Singleton(const Singleton&) = delete;
 	Singleton& operator=(const Singleton&) = delete;
 	Singleton(Singleton&&) = delete;
 	Singleton& operator=(Singleton&&) = delete;
 
 private:
-	//static T* _instance;	// ÀÌ ¹öÀüÀ¸·Îµµ »ó¼Ó±¸Á¶·Î ½Ì±ÛÅÏ »ı¼º °¡´É
-	static T _instance;	// ÀÌ ¹öÀüÀ¸·Îµµ »ó¼Ó±¸Á¶·Î ½Ì±ÛÅÏ »ı¼º °¡´É
+	//static T* _instance;	// ì´ ë²„ì „ìœ¼ë¡œë„ ìƒì†êµ¬ì¡°ë¡œ ì‹±ê¸€í„´ ìƒì„± ê°€ëŠ¥
+	static T _instance;	// ì´ ë²„ì „ìœ¼ë¡œë„ ìƒì†êµ¬ì¡°ë¡œ ì‹±ê¸€í„´ ìƒì„± ê°€ëŠ¥
 };
 
-// Á¤Àû ¸â¹ö ÃÊ±âÈ­
+// ì •ì  ë©¤ë²„ ì´ˆê¸°í™”
 //template<typename T>
 //T* Singleton<T>::_instance = nullptr;
 
-// Á¤Àû ¸â¹ö Á¤ÀÇ
+// ì •ì  ë©¤ë²„ ì •ì˜
 template<typename T>
 T Singleton<T>::_instance;

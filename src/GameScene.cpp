@@ -1,4 +1,4 @@
-﻿//#include <cmath>
+//#include <cmath>
 //#include <ctime>
 #include "pch.h"
 
@@ -29,7 +29,7 @@ void GameScene::Init()
 {
 	keyboardManager = &SceneKeyboardManager::getInstance();
 	mouseManager = &SceneMouseManager::getInstance();
-	
+
 	// TODO : 지금은 생성할 때 _pos로 조정하지만, 스크롤러 만들 때 카메라 위치로 맞추기
 	_terrain = new Terrain(Vector{ GWinSizeX * 0.5f , GWinSizeY * 0.5f});
 	_actors.push_back(_terrain);
@@ -38,7 +38,7 @@ void GameScene::Init()
 	trapdoors->CreateSpriteComponent("trapdoors", 1.0f, 41 * 3.f, 25 * 3.f);
 	trapdoors->getComponent<SpriteRenderer>()->SetAllDoorsAnimationData(0, 10, false, false);
 	_actors.push_back(trapdoors);
-	
+
 	_door = new Door(Vector{ 875.f, 335.f });
 
 	_actors.push_back(_door);

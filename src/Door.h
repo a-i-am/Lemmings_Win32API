@@ -13,7 +13,7 @@ public:
 	RECT GetEscapeBounds();
 
 protected:
-	// ¿øº» »ı¼ºµÈ °´Ã¼
+	// ì›ë³¸ ìƒì„±ëœ ê°ì²´
 	SpriteRenderer* _doorSprite = nullptr;
 	SpriteRenderer* _sprite = nullptr;
 

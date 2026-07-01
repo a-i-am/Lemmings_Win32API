@@ -11,7 +11,7 @@ class ResourceManager : public Singleton<ResourceManager>
 public:
 
 	void Init();
-	void Destroy(); // ¸®¼Ò½º Á¤¸®
+	void Destroy(); // ë¦¬ì†ŒìŠ¤ ì •ë¦¬
 	void LoadTexture(string key, string texturePath, int32 transparnet, int32 xFrameCount = 1, int32 yFrameCount = 1);
 	Texture* GetTexture(string key);
 

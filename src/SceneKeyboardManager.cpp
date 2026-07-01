@@ -2,8 +2,8 @@
 #include "common_defs.h"
 #include "SceneKeyboardManager.h"
 
-// ·¹º§¿¡¼± ¸¶¿ì½º¸¸ ¾¸. Å°º¸µå´Â ·¹º§ Àü¿¡ ¸Ş´º ¼±ÅÃ¿ëÀ¸·Î¸¸ »ç¿ë. (StateManager::changeMenu())
-// Å° ÀÔ·Â »óÅÂ Ã³¸®´Â GameState¿¡¼­ ´ã´ç.
+// ë ˆë²¨ì—ì„  ë§ˆìš°ìŠ¤ë§Œ ì”€. í‚¤ë³´ë“œëŠ” ë ˆë²¨ ì „ì— ë©”ë‰´ ì„ íƒìš©ìœ¼ë¡œë§Œ ì‚¬ìš©. (StateManager::changeMenu())
+// í‚¤ ì…ë ¥ ìƒíƒœ ì²˜ë¦¬ëŠ” GameStateì—ì„œ ë‹´ë‹¹.
 
 void SceneKeyboardManager::keyPressed(int32 key)
 {

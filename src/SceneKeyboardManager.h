@@ -2,7 +2,7 @@
 
 #include "KeyboardManager.h"
 
-// virtual ÇÔ¼ö Àç»ç¿ë(¿À¹ö¶óÀÌµù)
+// virtual í•¨ìˆ˜ ì¬ì‚¬ìš©(ì˜¤ë²„ë¼ì´ë”©)
 class SceneKeyboardManager : public KeyboardManager
 {
 public:

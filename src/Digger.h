@@ -13,7 +13,7 @@ public:
 	}
 	void SetWalkingRight(bool value);
 
-protected: 
+protected:
 	SpriteRenderer* diggerSprite;
 
 private:

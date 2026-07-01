@@ -10,12 +10,12 @@ Texture::Texture()
 
 void Texture::Load(string key, string texturePath, int32 transparent, int32 xFrameCount, int32 yFrameCount)
 {
-	// BMP Texture Load 
-	
-	// 1. WinAPI ÅØ½ºÃ³ ·Îµù
+	// BMP Texture Load
+
+	// 1. WinAPI í…ìŠ¤ì²˜ ë¡œë”©
 	fs::path fullPath = fs::current_path() / L"../Resources/images/" / texturePath;
 	HDC hdc = GetDC(Game::getInstance().getHwnd());
-	
+
 	HDC textureHdc = ::CreateCompatibleDC(hdc);
 	HBITMAP bitmap = (HBITMAP)::LoadImageW(nullptr, fullPath.c_str(), IMAGE_BITMAP, 0, 0, LR_LOADFROMFILE | LR_CREATEDIBSECTION);
 
@@ -24,14 +24,14 @@ void Texture::Load(string key, string texturePath, int32 transparent, int32 xFra
 		::MessageBox(Game::getInstance().getHwnd(), fullPath.c_str(), L"Invalid Texture Load", MB_OK);
 		return;
 	}
-	
+
 	HBITMAP prev = (HBITMAP)::SelectObject(textureHdc, bitmap);
 	::DeleteObject(prev);
 
 	BITMAP bit = {};
 	::GetObject(bitmap, sizeof(BITMAP), &bit);
 
-	// 2. TextureInfo »ı¼º
+	// 2. TextureInfo ìƒì„±
 
 	_hBitmap = bitmap;
 	_hdc = textureHdc;
@@ -42,7 +42,7 @@ void Texture::Load(string key, string texturePath, int32 transparent, int32 xFra
 	_frameCountY = yFrameCount;
 	_frameWidth = bit.bmWidth / xFrameCount;
 	_frameHeight = bit.bmHeight / yFrameCount;
-	
+
 	// getter/setter Texture Info
 	_width = _originTexSizeX;
 	_height = _originTexSizeY;
@@ -66,7 +66,7 @@ void Texture::Load(string key, string texturePath, int32 transparent, int32 xFra
 
 void Texture::GenerateCollisionData(int32 targetWidth, int32 targetHeight)
 {
-	if (_isCollisionGenerated) return;  // ÀÌ¹Ì »ı¼ºÇßÀ¸¸é ¹Ù·Î return
+	if (_isCollisionGenerated) return;  // ì´ë¯¸ ìƒì„±í–ˆìœ¼ë©´ ë°”ë¡œ return
 
 	_pixelData.resize(targetWidth * targetHeight);
 
@@ -80,7 +80,7 @@ void Texture::GenerateCollisionData(int32 targetWidth, int32 targetHeight)
 
 	GetDIBits(_hdc, _hBitmap, 0, _bitmapInfo.bmiHeader.biHeight, _rawData, &_bitmapInfo, DIB_RGB_COLORS);
 
-	// BGR(A) ¡æ COLORREF º¯È¯ (ÇÈ¼¿ Ãæµ¹)
+	// BGR(A) â†’ COLORREF ë³€í™˜ (í”½ì…€ ì¶©ëŒ)
 	for (int32 y = 0; y < targetHeight; ++y)
 	{
 		int32 srcY = (int32)(y * scaleY);
@@ -112,57 +112,57 @@ void Texture::GenerateCollisionData(int32 targetWidth, int32 targetHeight)
 
 void Texture::Render(HDC hdc, Vector pos, Vector srcPos, Vector frameSize, bool isFlipX)
 {
-	// ¿ùµåÁÂÇ¥¸¦ Ä«¸Ş¶ó ÁÂÇ¥·Î º¯È¯
+	// ì›”ë“œì¢Œí‘œë¥¼ ì¹´ë©”ë¼ ì¢Œí‘œë¡œ ë³€í™˜
 	Vector screenPos = _centerAlign ? Vector(pos.x - frameSize.x * 0.5f, pos.y - frameSize.y * 0.5f) : pos;
 
-		// ºÒÅõ¸í Ã³¸®(¸Ê ÀÌ¹ÌÁö ¿©¹éÀ» ¹è°æ»öÀ¸·Î º¯È¯ÇØ Ãâ·Â)
-		if (_transparent == -1) //  ·»´õ¸µ ½Ã °ÔÀÓ ¾À ¸Ê ÀÌ¹ÌÁö ±âº» ¹è°æ»ö(Black)°ú ÅëÀÏÇÒ ÀÌ¹ÌÁöÀÎÁö È®ÀÎ
+		// ë¶ˆíˆ¬ëª… ì²˜ë¦¬(ë§µ ì´ë¯¸ì§€ ì—¬ë°±ì„ ë°°ê²½ìƒ‰ìœ¼ë¡œ ë³€í™˜í•´ ì¶œë ¥)
+		if (_transparent == -1) //  ë Œë”ë§ ì‹œ ê²Œì„ ì”¬ ë§µ ì´ë¯¸ì§€ ê¸°ë³¸ ë°°ê²½ìƒ‰(Black)ê³¼ í†µì¼í•  ì´ë¯¸ì§€ì¸ì§€ í™•ì¸
 		{
-			// 2. ÀüÃ¼ ÀÌ¹ÌÁö Ãâ·Â
-			//ÇÈ¼¿ ¹öÆÛ¸¦ ÅëÂ°·Î HDC¿¡ ÇÑ ¹ø¿¡ ±×·ÁÁÜ(SetPixelº¸´Ù ºü¸§
+			// 2. ì „ì²´ ì´ë¯¸ì§€ ì¶œë ¥
+			//í”½ì…€ ë²„í¼ë¥¼ í†µì§¸ë¡œ HDCì— í•œ ë²ˆì— ê·¸ë ¤ì¤Œ(SetPixelë³´ë‹¤ ë¹ ë¦„
 			StretchDIBits(hdc,
 				(int32)screenPos.x,
 				(int32)screenPos.y,
 				frameSize.x,
 				frameSize.y,
-				0, 0, // DIB ¿øº» ÁÂ»ó±Í X, Y ÁÂÇ¥
-				_originTexSizeX, _originTexSizeY, // Ã¹¹øÂ° ½ºÄµ ¶óÀÎ, Ãâ·ÂÇÒ ½ºÄµ ¶óÀÎ °³¼ö
+				0, 0, // DIB ì›ë³¸ ì¢Œìƒê·€ X, Y ì¢Œí‘œ
+				_originTexSizeX, _originTexSizeY, // ì²«ë²ˆì§¸ ìŠ¤ìº” ë¼ì¸, ì¶œë ¥í•  ìŠ¤ìº” ë¼ì¸ ê°œìˆ˜
 				_rawData,
 				&_bitmapInfo,
 				DIB_RGB_COLORS,
 				SRCCOPY
 			);
 		}
-		else // Åõ¸í Ã³¸®
+		else // íˆ¬ëª… ì²˜ë¦¬
 		{
-			// ÅØ½ºÃ³ÀÇ ÀüÃ¼ Å©±â¸¦ ±¸ÇÏ°í, ¾Ö´Ï¸ŞÀÌ¼Ç µÇ¾î¾ß ÇÏ´Â °³¼ö·Î ³ª´©±â¸¦ ÇÏ¸é, ÇÑÀåÀÇ Sprite Å©±â¸¦ ±¸ÇÒ¼ö ÀÖ´Ù.
+			// í…ìŠ¤ì²˜ì˜ ì „ì²´ í¬ê¸°ë¥¼ êµ¬í•˜ê³ , ì• ë‹ˆë©”ì´ì…˜ ë˜ì–´ì•¼ í•˜ëŠ” ê°œìˆ˜ë¡œ ë‚˜ëˆ„ê¸°ë¥¼ í•˜ë©´, í•œì¥ì˜ Sprite í¬ê¸°ë¥¼ êµ¬í• ìˆ˜ ìˆë‹¤.
 			TransparentBlt(hdc,
 				(int32)screenPos.x,
 				(int32)screenPos.y,
 				frameSize.x,
 				frameSize.y,
-				_hdc,										// ÅØ½ºÃ³ÀÇ Á¤º¸
-				(int32)srcPos.x,								// ¿øº» ÅØ½ºÃÄÀÇ X						// 0~15¹øÀÇ ÀÎµ¦½º·Î µ¹¾Æ°¡¸é¼­ ±×·Á¾ßÇÑ´Ù.
-				(int32)srcPos.y,								// ¿øº» ÅØ½ºÃÄÀÇ Y	
-				// Àß¶ó¿Ã ¿øº» Å©±â
+				_hdc,										// í…ìŠ¤ì²˜ì˜ ì •ë³´
+				(int32)srcPos.x,								// ì›ë³¸ í…ìŠ¤ì³ì˜ X						// 0~15ë²ˆì˜ ì¸ë±ìŠ¤ë¡œ ëŒì•„ê°€ë©´ì„œ ê·¸ë ¤ì•¼í•œë‹¤.
+				(int32)srcPos.y,								// ì›ë³¸ í…ìŠ¤ì³ì˜ Y
+				// ì˜ë¼ì˜¬ ì›ë³¸ í¬ê¸°
 				_frameWidth,
 				_frameHeight,
-				_transparent);								// ¾î¶²»ö»óÀ» Åõ¸íÇÏ°Ô ±×¸±±î
+				_transparent);								// ì–´ë–¤ìƒ‰ìƒì„ íˆ¬ëª…í•˜ê²Œ ê·¸ë¦´ê¹Œ
 
 		}
 }
 
 
 /*
-// (¿¹½Ã)·¹¹ÖÁî°¡ ÇØ´ç ÇÈ¼¿À» Áö¿î´Ù. // rawData °ªÀ» º¯°æÇØ¾ßÇÑ´Ù.
+// (ì˜ˆì‹œ)ë ˆë°ì¦ˆê°€ í•´ë‹¹ í”½ì…€ì„ ì§€ìš´ë‹¤. // rawData ê°’ì„ ë³€ê²½í•´ì•¼í•œë‹¤.
 //int32 randValue = rand() % 100;
 //if (randValue < 2)
 //{
-//	// ·£´ı »èÁ¦ (°ËÀº»öÀ¸·Î º¯°æ)
+//	// ëœë¤ ì‚­ì œ (ê²€ì€ìƒ‰ìœ¼ë¡œ ë³€ê²½)
 //	rawData[index + 0] = 0; // Blue
 //	rawData[index + 1] = 0; // Green
 //	rawData[index + 2] = 0; // Red
-//	rawData[index + 3] = 255; // Alpha (ºÒÅõ¸í À¯Áö)
+//	rawData[index + 3] = 255; // Alpha (ë¶ˆíˆ¬ëª… ìœ ì§€)
 //}
 
 //SetPixel(hdc, static_cast<int32>(pos.x) + x, static_cast<int32>(pos.y) + y, RGB(red, green, blue));

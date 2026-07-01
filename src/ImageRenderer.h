@@ -16,6 +16,6 @@ public:
 	Texture* getTexture() { return _texture; }
 
 private:
-	Texture* _texture = nullptr;	// ¸®¼Ò½º ¸Å´ÏÀú¸¦ ÅëÇØ¼­ °¡Á®¿Â Á¤º¸ : °ø¿ë ÀÚ»ê
+	Texture* _texture = nullptr;	// ë¦¬ì†ŒìŠ¤ ë§¤ë‹ˆì €ë¥¼ í†µí•´ì„œ ê°€ì ¸ì˜¨ ì •ë³´ : ê³µìš© ìì‚°
 };
 

@@ -19,7 +19,7 @@ void Walker::InitAnims(Actor* owner)
 
     jobSprite->SetLemmingAnimationData(WALKING_RIGHT, 0, 9, false, true);
     jobSprite->SetLemmingAnimationData(FALLING, 32, 4, false, true);
-      
+
     jobSprite_rotated->SetLemmingAnimationData(WALKING_LEFT, 15, 9, false, true);
     jobSprite_rotated->SetLemmingAnimationData(FALLING, 47, 4, true, true);
 
@@ -45,7 +45,7 @@ SpriteRenderer* Walker::GetCurrentJobSprite() const
     if (state == WALKING_LEFT_STATE) {
         return jobSprite_rotated;
     }
-    return jobSprite; // WALKING_RIGHT_STATE, FALLING_STATE ∆˜«‘
+    return jobSprite; // WALKING_RIGHT_STATE, FALLING_STATE Ìè¨Ìï®
 }
 
 
@@ -53,10 +53,10 @@ void Walker::CheckEscape(const Vector& pos)
 {
     GameScene* gameScene = Game::getGameScene();
     if (!gameScene || !gameScene->GetTerrain()) return;
-    
-    // ∑ππ÷ ≈ª√‚
+
+    // Î†àÎ∞ç ÌÉàÏ∂ú
     RECT escape = gameScene->GetDoor()->GetEscapeBounds();
-    // ∑ππ÷ πﬂ ¿ßƒ° ±‚¡ÿ¿∏∑Œ √º≈©
+    // Î†àÎ∞ç Î∞ú ÏúÑÏπò Í∏∞Ï§ÄÏúºÎ°ú Ï≤¥ÌÅ¨
     POINT lemmingFoot = { static_cast<int64>(pos.x), static_cast<int64>(pos.y + footOffsetY) };
 
     if (IsInPoint(escape, lemmingFoot))
@@ -76,7 +76,7 @@ bool Walker::TryStepOver(Vector& nextPos, bool right)
         if (!IsCollisionWall(tryPos)) {
             int32 fall = CollideFloor(tryPos, 2);
             if (fall <= stepHeight) {
-                // πﬂ¿Ã πŸ¥⁄∫∏¥Ÿ 1«»ºø ¿ßø° ø¿µµ∑œ ¡∂¡§
+                // Î∞úÏù¥ Î∞îÎã•Î≥¥Îã§ 1ÌîΩÏÖÄ ÏúÑÏóê Ïò§ÎèÑÎ°ù Ï°∞Ï†ï
                 nextPos = tryPos + Vector(0, fall - groundClearance);
                 return true;
             }
@@ -87,28 +87,28 @@ bool Walker::TryStepOver(Vector& nextPos, bool right)
 
 void Walker::HandleWalking(bool right, float deltaTime, Vector& nextPos)
 {
-    // ºˆ∆Ú ¿Ãµø
+    // ÏàòÌèâ Ïù¥Îèô
     nextPos += Vector(right ? 1 : -1, 0) * deltaTime * walkSpeed;
 
     if (IsCollisionFront(nextPos)) {
         // Step Over
         if (!TryStepOver(nextPos, right)) {
-            // ∏¯ ø√∂Û∞® °Ê πÊ«‚ ¿¸»Ø
+            // Î™ª Ïò¨ÎùºÍ∞ê ‚Üí Î∞©Ìñ• Ï†ÑÌôò
             nextPos = jobActor->GetPosition();
             SetWalkingRight(!right);
         }
         return;
     }
 
-    // ≥´«œ ø©∫Œ »Æ¿Œ
+    // ÎÇôÌïò Ïó¨Î∂Ä ÌôïÏù∏
     int32 fallCheck = CollideFloor(nextPos, 2);
     if (fallCheck > 0) {
-        nextPos.y += fallCheck - groundClearance; // πŸ¥⁄ ¿ß 1«»ºø
+        nextPos.y += fallCheck - groundClearance; // Î∞îÎã• ÏúÑ 1ÌîΩÏÖÄ
     }
     else {
         if (state != FALLING_STATE) {
             state = FALLING_STATE;
-            // isWalkingRightø° µ˚∂Û ø√πŸ∏• Ω∫«¡∂Û¿Ã∆Æø° FALLING æ÷¥œ∏ﬁ¿Ãº« ¿Áª˝
+            // isWalkingRightÏóê Îî∞Îùº Ïò¨Î∞îÎ•∏ Ïä§ÌîÑÎùºÏù¥Ìä∏Ïóê FALLING Ïï†ÎãàÎ©îÏù¥ÏÖò Ïû¨ÏÉù
             if (isWalkingRight) {
                 jobSprite->PlayLemmingAnimation(FALLING);
             }
@@ -118,7 +118,7 @@ void Walker::HandleWalking(bool right, float deltaTime, Vector& nextPos)
         }
     }
 
-    // ≈ª√‚ »Æ¿Œ
+    // ÌÉàÏ∂ú ÌôïÏù∏
     CheckEscape(nextPos);
 }
 void Walker::HandleFalling(float deltaTime, Vector& nextPos)
@@ -126,16 +126,16 @@ void Walker::HandleFalling(float deltaTime, Vector& nextPos)
     nextPos.y +=  deltaTime * fallSpeed;
 
     int32 fallCheck = CollideFloor(nextPos, 2);
-    
+
     if (fallCheck > 0) {
-        // æ∆¡˜ ∞¯¡ﬂ
+        // ÏïÑÏßÅ Í≥µÏ§ë
         jobSprite->PlayLemmingAnimation(FALLING);
     }
     else {
-        // ¬¯¡ˆ
+        // Ï∞©ÏßÄ
         nextPos.y += fallCheck;
         //fallSpeed = 0;
-        // ¬¯¡ˆ »ƒ ∞»±‚ ªÛ≈¬ ∫π±Õ
+        // Ï∞©ÏßÄ ÌõÑ Í±∑Í∏∞ ÏÉÅÌÉú Î≥µÍ∑Ä
         if (isWalkingRight) {
             jobSprite->PlayLemmingAnimation(WALKING_RIGHT);
         }

@@ -1,4 +1,4 @@
-﻿#include "pch.h"
+#include "pch.h"
 #include "Lemming.h"
 #include "Game.h"
 #include "GameScene.h"
@@ -57,9 +57,9 @@ bool Lemming::IsOutOfMap()
 void Lemming::Update(float deltaTime)
 {
     job->UpdateStateMachine(deltaTime);
-    // TODO : digger 구현 후 Countdown 클래스 작성, 
+    // TODO : digger 구현 후 Countdown 클래스 작성,
     // 레밍 점수 계산 등 시스템 로직 작성 같이하기
-    // 
+    //
     //if (IsOutOfMap()) {
     //    _isAlive = false;
     //    delete this->job;
@@ -133,5 +133,5 @@ void Lemming::Render(HDC hdc)
         }
     }
 
-        
+
 }
